@@ -1056,12 +1056,12 @@
       { key: "dom", short: "Dom", full: "Domingo" },
     ];
 
-    const SECTORS = ["Todos", "BALCONISTA", "CAIXA", "ESTOQUISTA", "VENDEDOR/REPOSITOR"];
+    const SECTORS = ["Todos", "BALCONISTA", "CAIXA", "ESTOQUISTA", "VENDEDOR"];
     const ROLE_COLORS = {
       "BALCONISTA": "#2563eb",
       "CAIXA": "#0ea5e9",
       "ESTOQUISTA": "#f59e0b",
-      "VENDEDOR/REPOSITOR": "#6366f1",
+      "VENDEDOR": "#6366f1",
     };
 
     let selectedEmployeeName = EMPLOYEES[0].name;
@@ -1144,7 +1144,7 @@
       const container = document.getElementById("sectorChips");
       container.innerHTML = SECTORS.map((sec) => {
         const active = sec === activeSector;
-        const shortLabel = sec === "Todos" ? "Todos" : sec === "VENDEDOR/REPOSITOR" ? "Vendedores" : sec.charAt(0) + sec.slice(1).toLowerCase() + "s";
+        const shortLabel = sec === "Todos" ? "Todos" : sec === "VENDEDOR" ? "Vendedores" : sec.charAt(0) + sec.slice(1).toLowerCase() + "s";
         return `
           <button
             data-sector="${sec}"
@@ -1361,7 +1361,7 @@
       const isDark = document.documentElement.classList.contains("dark");
       const textColor = isDark ? "#cbd5e1" : "#475569";
       const gridColor = isDark ? "#334155" : "#e2e8f0";
-      const roles = ["BALCONISTA", "CAIXA", "ESTOQUISTA", "VENDEDOR/REPOSITOR"];
+      const roles = ["BALCONISTA", "CAIXA", "ESTOQUISTA", "VENDEDOR"];
 
       const width = 720;
       const height = 240;
